@@ -1,0 +1,354 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2821
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 :root \{\
+    --color-bg-primary: #f8fafc;\
+    --color-bg-secondary: #ffffff;\
+    --color-text-primary: #0f172a;\
+    --color-text-secondary: #475569;\
+    --color-primary: #0284c7;\
+    --color-primary-hover: #0369a1;\
+    --color-border: rgba(94, 82, 64, 0.2);\
+    --color-economic: #06A77D;\
+    --color-social: #E63946;\
+    --color-infrastructure: #F77F00;\
+    --color-environment: #2E86AB;\
+\}\
+\
+@media (prefers-color-scheme: dark) \{\
+    :root \{\
+        --color-bg-primary: #1e293b;\
+        --color-bg-secondary: #0f172a;\
+        --color-text-primary: #f1f5f9;\
+        --color-text-secondary: #cbd5e1;\
+        --color-border: rgba(148, 163, 184, 0.2);\
+    \}\
+\}\
+\
+* \{\
+    margin: 0;\
+    padding: 0;\
+    box-sizing: border-box;\
+\}\
+\
+body \{\
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\
+    background: var(--color-bg-primary);\
+    color: var(--color-text-primary);\
+    line-height: 1.6;\
+\}\
+\
+.container \{\
+    max-width: 1400px;\
+    margin: 0 auto;\
+    padding: 20px;\
+\}\
+\
+header \{\
+    text-align: center;\
+    padding: 30px 0;\
+    background: var(--color-bg-secondary);\
+    border-bottom: 2px solid var(--color-border);\
+    margin-bottom: 30px;\
+\}\
+\
+h1 \{\
+    font-size: 2.5rem;\
+    font-weight: 700;\
+    color: var(--color-primary);\
+    margin-bottom: 10px;\
+\}\
+\
+.subtitle \{\
+    font-size: 1.1rem;\
+    color: var(--color-text-secondary);\
+\}\
+\
+.dashboard \{\
+    display: grid;\
+    grid-template-columns: 1fr 1fr;\
+    gap: 30px;\
+    margin-top: 30px;\
+\}\
+\
+.tabs \{\
+    display: flex;\
+    gap: 10px;\
+    margin-bottom: 20px;\
+    border-bottom: 2px solid var(--color-border);\
+\}\
+\
+.tab \{\
+    padding: 12px 24px;\
+    background: none;\
+    border: none;\
+    color: var(--color-text-secondary);\
+    font-size: 1rem;\
+    font-weight: 500;\
+    cursor: pointer;\
+    border-bottom: 3px solid transparent;\
+    transition: all 0.3s ease;\
+\}\
+\
+.tab:hover \{\
+    color: var(--color-primary);\
+\}\
+\
+.tab.active \{\
+    color: var(--color-primary);\
+    border-bottom-color: var(--color-primary);\
+\}\
+\
+.tab-content \{\
+    display: none;\
+\}\
+\
+.tab-content.active \{\
+    display: block;\
+\}\
+\
+.ranker-controls \{\
+    margin-bottom: 30px;\
+    padding: 20px;\
+    background: var(--color-bg-primary);\
+    border-radius: 8px;\
+\}\
+\
+.control-group \{\
+    margin-bottom: 15px;\
+\}\
+\
+.control-label \{\
+    display: block;\
+    font-weight: 600;\
+    margin-bottom: 8px;\
+    color: var(--color-text-primary);\
+\}\
+\
+.control-select \{\
+    width: 100%;\
+    padding: 10px;\
+    border: 1px solid var(--color-border);\
+    border-radius: 6px;\
+    background: var(--color-bg-secondary);\
+    color: var(--color-text-primary);\
+    font-size: 1rem;\
+\}\
+\
+.ranker-list \{\
+    list-style: none;\
+    padding: 0;\
+\}\
+\
+.ranker-item \{\
+    display: flex;\
+    align-items: center;\
+    gap: 15px;\
+    padding: 15px;\
+    margin-bottom: 10px;\
+    background: var(--color-bg-primary);\
+    border-radius: 8px;\
+    border-left: 4px solid var(--color-primary);\
+\}\
+\
+.rank-number \{\
+    font-size: 1.5rem;\
+    font-weight: 700;\
+    color: var(--color-primary);\
+    min-width: 40px;\
+\}\
+\
+.rank-state \{\
+    flex: 1;\
+    font-weight: 600;\
+\}\
+\
+.rank-value \{\
+    font-size: 1.2rem;\
+    font-weight: 600;\
+    color: var(--color-text-primary);\
+\}\
+\
+.map-section \{\
+    background: var(--color-bg-secondary);\
+    padding: 30px;\
+    border-radius: 12px;\
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\
+    display: flex;\
+    flex-direction: column;\
+    align-items: center;\
+\}\
+\
+.map-title \{\
+    font-size: 1.5rem;\
+    font-weight: 600;\
+    margin-bottom: 20px;\
+    color: var(--color-text-primary);\
+\}\
+\
+#indiaMap \{\
+    width: 100%;\
+    max-width: 500px;\
+    height: auto;\
+\}\
+\
+.state-path \{\
+    fill: #94a3b8;\
+    stroke: var(--color-text-primary);\
+    stroke-width: 0.5;\
+    cursor: pointer;\
+    transition: all 0.3s ease;\
+\}\
+\
+.state-path:hover \{\
+    fill: var(--color-primary);\
+    stroke-width: 1.5;\
+\}\
+\
+.state-path.selected \{\
+    fill: var(--color-primary-hover);\
+    stroke-width: 2;\
+\}\
+\
+.data-section \{\
+    background: var(--color-bg-secondary);\
+    padding: 30px;\
+    border-radius: 12px;\
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\
+    overflow-y: auto;\
+    max-height: 700px;\
+\}\
+\
+.state-name \{\
+    font-size: 2rem;\
+    font-weight: 700;\
+    margin-bottom: 30px;\
+    color: var(--color-primary);\
+    text-align: center;\
+\}\
+\
+.placeholder \{\
+    text-align: center;\
+    padding: 100px 20px;\
+    color: var(--color-text-secondary);\
+    font-size: 1.2rem;\
+\}\
+\
+.data-category \{\
+    margin-bottom: 30px;\
+    padding: 20px;\
+    border-radius: 8px;\
+    background: var(--color-bg-primary);\
+    border-left: 4px solid;\
+\}\
+\
+.data-category.economic \{\
+    border-color: var(--color-economic);\
+\}\
+\
+.data-category.social \{\
+    border-color: var(--color-social);\
+\}\
+\
+.data-category.infrastructure \{\
+    border-color: var(--color-infrastructure);\
+\}\
+\
+.data-category.environment \{\
+    border-color: var(--color-environment);\
+\}\
+\
+.category-header \{\
+    display: flex;\
+    align-items: center;\
+    gap: 10px;\
+    margin-bottom: 15px;\
+\}\
+\
+.category-icon \{\
+    width: 30px;\
+    height: 30px;\
+    border-radius: 50%;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-weight: bold;\
+    color: white;\
+\}\
+\
+.economic .category-icon \{\
+    background: var(--color-economic);\
+\}\
+\
+.social .category-icon \{\
+    background: var(--color-social);\
+\}\
+\
+.infrastructure .category-icon \{\
+    background: var(--color-infrastructure);\
+\}\
+\
+.environment .category-icon \{\
+    background: var(--color-environment);\
+\}\
+\
+.category-title \{\
+    font-size: 1.3rem;\
+    font-weight: 600;\
+\}\
+\
+.data-grid \{\
+    display: grid;\
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\
+    gap: 15px;\
+\}\
+\
+.data-item \{\
+    background: var(--color-bg-secondary);\
+    padding: 15px;\
+    border-radius: 6px;\
+    border: 1px solid var(--color-border);\
+\}\
+\
+.data-label \{\
+    font-size: 0.9rem;\
+    color: var(--color-text-secondary);\
+    margin-bottom: 5px;\
+\}\
+\
+.data-value \{\
+    font-size: 1.5rem;\
+    font-weight: 600;\
+    color: var(--color-text-primary);\
+\}\
+\
+.data-unit \{\
+    font-size: 0.9rem;\
+    color: var(--color-text-secondary);\
+    margin-left: 4px;\
+\}\
+\
+@media (max-width: 1024px) \{\
+    .dashboard \{\
+        grid-template-columns: 1fr;\
+    \}\
+\
+    .data-section \{\
+        max-height: none;\
+    \}\
+\}\
+\
+@media (max-width: 640px) \{\
+    h1 \{\
+        font-size: 1.8rem;\
+    \}\
+\
+    .data-grid \{\
+        grid-template-columns: 1fr;\
+    \}\
+\}\
+}
